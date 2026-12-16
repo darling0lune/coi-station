@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>COI Station // Access Terminal</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            C.O.I. <span>STATION</span>
+        </div>
+
+        <div class="system-status">
+            <span class="status-light"></span>
+            SYSTEM STANDBY
+        </div>
+    </header>
+
+    <main>
+
+        <section class="terminal">
+
+            <p class="eyebrow">
+                CENTRAL OPERATIONS INTERFACE // 07-A
+            </p>
+
+            <h1>
+                ACCESS <span>TERMINAL</span>
+            </h1>
+
+            <p class="subtitle">
+                PERSONNEL AUTHENTICATION REQUIRED
+            </p>
+
+            <div class="divider"></div>
+
+            <p class="warning">
+                RESTRICTED ACCESS
+            </p>
+
+            <p class="description">
+                This terminal is restricted to authorized
+                COI Station personnel.
+
+                Please enter your assigned credentials
+                to continue.
+            </p>
+
+            <form id="access-form" class="login-form">
+
+                <label for="username">PERSONNEL IDENTIFICATION</label>
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter username"
+                    autocomplete="username"
+                >
+
+                <label for="password">ACCESS CODE</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                >
+
+                <button type="submit" class="access-button">
+                    AUTHENTICATE →
+                </button>
+
+            </form>
+            
+            <p id="access-message" class="form-message"></p>
+
+            <p class="footer-text">
+                AUTHENTICATION NODE: COI-07 // SECURITY LEVEL: RESTRICTED
+            </p>
+
+            <a href="../index.html" class="back-link">
+                ← RETURN TO CENTRAL TERMINAL
+            </a>
+
+        </section>
+
+    </main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/access.js"></script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personnel Record // Ava</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/interrogation.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a class="wordmark" href="../../index.html">
+            C.O.I. <span>STATION</span>
+        </a>
+
+        <span class="system-status">
+            <i></i> PERSONNEL DATABASE
+        </span>
+    </header>
+
+    <main class="page-shell">
+
+        <a class="back-link" href="../voss/index.html">
+    → ACCESS DR. VOSS' WORKSTATION
+</a>
+
+        <section class="dossier">
+
+            <div class="dossier-header">
+
+                <div>
+                    <p class="eyebrow">
+                        PERSONNEL FILE // P-001
+                    </p>
+
+                    <h1>AVA</h1>
+
+                    <p class="subtitle">
+                        PERSONNEL RECORD // ACTIVE
+                    </p>
+                </div>
+
+                <div class="clearance-stamp">
+                    RESTRICTED
+                </div>
+
+            </div>
+
+            <div class="rule"></div>
+
+            <section class="dossier-section">
+
+                <p class="notice-label">
+                    01 // GENERAL INFORMATION
+                </p>
+
+                <div class="information-grid">
+
+                    <div class="information-item">
+                        <span>PERSONNEL NAME</span>
+                        <strong>Ava</strong>
+                    </div>
+
+                    <div class="information-item">
+                        <span>EMPLOYMENT STATUS</span>
+                        <strong>ACTIVE</strong>
+                    </div>
+
+                    <div class="information-item">
+                        <span>STATION ASSIGNMENT</span>
+                        <strong>COMMUNICATIONS OFFICER</strong>
+                    </div>
+
+                    <div class="information-item">
+                        <span>SECURITY CLEARANCE</span>
+                        <strong>RESTRICTED</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="rule"></div>
+
+            <section class="dossier-section">
+
+                <p class="notice-label">
+                    02 // PERSONNEL DOCUMENTS
+                </p>
+
+                <p class="intro">
+                    Personnel summary currently unavailable.
+                    Additional records pending archival restoration.
+                </p>
+
+            </section>
+
+            <div class="rule"></div>
+
+            <section class="interrogation-room">
+
+                <p class="notice-label">
+                    03 // INTERROGATION SYSTEM
+                </p>
+
+                <h2>PERSONNEL INTERVIEW</h2>
+
+                <p class="intro">
+                    Select an available inquiry to begin an
+                    interview with this individual.
+                </p>
+
+                <div class="interrogation-screen">
+
+                    <p class="screen-status">
+                        INTERVIEW CONNECTION // STANDBY
+                    </p>
+
+                    <div class="portrait-placeholder">
+    <img
+        id="ava-portrait"
+        src="../../assets/characters/ava/AvaIdle.jpg"
+        alt="Ava"
+    >
+</div>
+
+
+
+
+
+
+                    <div class="dialogue-panel">
+
+    <p class="dialogue-speaker" id="ava-speaker">
+        SYSTEM
+    </p>
+
+    <p class="dialogue-text" id="ava-dialogue-text">
+        Awaiting interrogation input...
+    </p>
+
+    <button
+        type="button"
+        class="primary-button"
+        id="ava-dialogue-next"
+    >
+        BEGIN INTERVIEW →
+    </button>
+
+</div>
+
+                </div>
+
+              <div class="question-area">
+
+    <p class="eyebrow">
+        AVAILABLE INQUIRIES
+    </p>
+
+    <button class="question-button" id="incident-questions">
+        INCIDENT-RELATED QUESTIONS
+    </button>
+
+    <div id="incident-question-list" class="question-list hidden">
+
+        <button class="question-button" data-question="incident-1">
+            What was your relationship with Dr. Voss?
+        </button>
+
+        <button class="question-button" data-question="incident-2">
+            When did you last see Dr. Voss?
+        </button>
+
+        <button class="question-button" data-question="incident-3">
+            Where were you when the incident occurred?
+        </button>
+
+    </div>
+
+    <button class="question-button" id="evidence-questions">
+        EVIDENCE-RELATED QUESTIONS
+    </button>
+
+    <div id="evidence-question-list" class="question-list hidden">
+
+        <p class="intro">
+            No evidence has been submitted for questioning.
+        </p>
+
+    </div>
+
+</div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="../../js/interrogation.js"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personnel Record // DR. Elias Voss</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/interrogation.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <a class="wordmark" href="../../index.html">
+            C.O.I. <span>STATION</span>
+        </a>
+
+        <span class="system-status">
+            <i></i> PERSONNEL DATABASE
+        </span>
+    </header>
+
+
+
+       
+<main class="page-shell">
+
+    <a class="back-link" href="../ava/index.html">
+        ← RETURN TO PERSONNEL TERMINAL
+    </a>
+
+    <section class="dossier">
+
+        <div class="dossier-header">
+
+            <div>
+                <p class="eyebrow">
+                    COI STATION // INTERNAL NETWORK
+                </p>
+
+                <h1>DR. ELIAS VOSS</h1>
+
+                <p class="subtitle">
+                    PERSONAL WORKSTATION // USER DECEASED
+                </p>
+            </div>
+
+            <div class="clearance-stamp">
+                RESTRICTED
+            </div>
+
+        </div>
+
+        <div class="rule"></div>
+
+        <section class="dossier-section">
+
+            <p class="notice-label">
+                01 // SYSTEM INFORMATION
+            </p>
+
+            <div class="information-grid">
+
+                <div class="information-item">
+                    <span>REGISTERED USER</span>
+                    <strong>ELIAS VOSS</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>ACCOUNT STATUS</span>
+                    <strong>DECEASED</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>STATION ASSIGNMENT</span>
+                    <strong>CHIEF RESEARCH, CAPTAIN</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>ACCESS LEVEL</span>
+                    <strong>RESTRICTED</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="rule"></div>
+
+        <section class="dossier-section">
+
+            <p class="notice-label">
+                02 // DOCUMENT DIRECTORY
+            </p>
+
+            <p class="intro">
+                Select an available document to access its contents.
+            </p>
+
+            <div id="voss-document-list">
+
+                <p class="intro">
+                    NO DOCUMENTS AVAILABLE.
+                    ADDITIONAL AUTHORIZATION REQUIRED.
+                </p>
+
+            </div>
+
+        </section>
+
+        <div class="rule"></div>
+
+
+<section class="interrogation-room">
+
+    <p class="notice-label">
+        03 // INTERROGATION SYSTEM
+    </p>
+
+    <h2>PERSONELL INTERVIEW</h2>
+
+    <p class="intro">
+        ...
+    </p>
+
+    <div class="interrogation-screen">
+
+        <p class="screen-status">
+            INTERVIEW CONNECTION // STANDBY
+        </p>
+
+        <div class="portrait-placeholder">
+            <img
+                src="../../assets/characters/voss/VossBody.jpg"
+                alt="Dr. Elias Voss, covered by a sheet"
+            >
+        </div>
+
+        <p class="dialogue-speaker" id="voss-speaker">
+            SYSTEM
+        </p>
+
+        <p class="dialogue-text" id="voss-dialogue">
+            Awaiting input...
+        </p>
+
+        <button
+            type="button"
+            class="primary-button"
+            id="voss-examine-button"
+        >
+            EXAMINE SUBJECT →
+        </button>
+
+    </div>
+
+</section>
+
+<div class="rule"></div>
+
+
+        <section class="dossier-section">
+
+            <p class="notice-label">
+                04 // ACCESS AUTHORIZATION
+            </p>
+
+            <h2>RESTRICTED DOCUMENT ACCESS</h2>
+
+            <p class="intro">
+                Enter an authorization code to retrieve a restricted document.
+            </p>
+
+            <form id="voss-access-form" class="login-form">
+
+                <label for="voss-access-code">
+                    AUTHORIZATION CODE
+                </label>
+
+                <input
+                    type="text"
+                    id="voss-access-code"
+                    placeholder="ENTER ACCESS CODE"
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" class="primary-button">
+                    AUTHORIZE ACCESS →
+                </button>
+
+                <p id="voss-access-message" class="form-message"></p>
+
+            </form>
+
+        </section>
+
+        <div class="rule"></div>
+
+        <section class="dossier-section hidden" id="voss-document-viewer">
+
+            <p class="notice-label">
+                05 // DOCUMENT VIEWER
+            </p>
+
+            <h2 id="voss-document-title"></h2>
+
+            <div id="voss-document-content"></div>
+
+        </section>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../js/supabase.js"></script>
+<script src="../../js/voss-examination.js"></script>
+<script src="../../js/voss-workstation.js"></script>
+
+
+</body>
+</html>

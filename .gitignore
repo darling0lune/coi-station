@@ -1,0 +1,17 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Private credentials
+*service_role*
+*secret*
+secrets/
+
+# Dependencies
+node_modules/
+
+# System files
+.DS_Store
+Thumbs.db

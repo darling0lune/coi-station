@@ -1,0 +1,121 @@
+.interview-placeholder { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(240px, 1fr); gap: 1rem; margin-top: 2rem; }
+.portrait-placeholder { min-height: 330px; display: grid; place-content: center; text-align: center; color: var(--muted); background: linear-gradient(145deg, #1a2929, #101718); border: 1px solid var(--line); font-size: .75rem; letter-spacing: .12em; }
+.dialogue-panel { align-self: end; padding: 1.4rem; border: 1px solid var(--line); background: var(--panel); }
+.dialogue-panel p { color: var(--text); }
+@media (max-width: 650px) { .interview-placeholder { grid-template-columns: 1fr; } .portrait-placeholder { min-height: 260px; } }
+
+/* CHARACTER PORTRAIT IMAGE */
+
+.portrait-placeholder img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 330px;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    object-position: center;
+
+    margin: 0 auto;
+}
+
+/* AVA PORTRAIT FRAME */
+
+.portrait-placeholder {
+    width: fit-content;
+    max-width: 100%;
+
+    min-height: 0;
+    height: auto;
+
+    display: block;
+
+    justify-self: center;
+    margin: 0 auto;
+
+    padding: 0;
+
+    border: 1px solid var(--line);
+    background: var(--panel);
+}
+
+.portrait-placeholder img {
+    display: block;
+
+    width: 420px;
+    max-width: 100%;
+    height: auto;
+
+    margin: 0;
+}
+
+.animation-test-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.animation-test-controls button {
+    color: var(--text);
+}
+
+/* DIALOGUE PANEL */
+
+.dialogue-panel {
+    width: 100%;
+    max-width: 600px;
+
+    margin: 25px auto 0;
+    padding: 20px;
+
+    border: 1px solid var(--line);
+    background: var(--panel);
+
+    text-align: left;
+}
+
+.dialogue-speaker {
+    margin: 0 0 12px;
+
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.dialogue-text {
+    min-height: 60px;
+
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.dialogue-panel button {
+    margin-top: 15px;
+    color: var(--text);
+}
+
+/* QUESTION LISTS */
+
+.question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    margin: 1rem 0 1.5rem;
+    padding-left: 1rem;
+}
+
+.hidden {
+    display: none;
+}
+
+.question-list .question-button {
+    text-align: left;
+    font-size: 0.75rem;
+    padding: 0.8rem 1rem;
+}
