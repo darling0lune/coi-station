@@ -101,10 +101,14 @@ async function openVossDocument(doc) {
             }
         );
 
-        if (error || !data?.success) {
-            console.error("Could not save document read status:", error || data);
-        }
-    }
+       console.log("Suspects document read response:", {
+    data,
+    error
+});
+
+if (error || !data?.success) {
+    console.error("Could not save document read status:", error || data);
+}
 }
 
 
