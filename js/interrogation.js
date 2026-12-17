@@ -194,7 +194,34 @@ const avaQuestions = {
         }
     ]
 
+    ,
+
+    "suspect-1": [
+        {
+            speaker: "AVA",
+            text: "I am a suspect?"
+        },
+        {
+            speaker: "AVA",
+            text: "I wouldn't know. I had nothing to do with this. As I said, I was in my private quarters."
+        },
+         {
+            speaker: "AVA",
+            text: "Look somewhere else. I don't have the information you need."
+        }
+
+    ],
+
+    "suspect-2": [
+        {
+            speaker: "AVA",
+            text: "You already asked this. I was in my private quarters, attending to work."
+        }
+    ]
+
 };
+
+
 
 
 // THE CURRENT DIALOGUE
@@ -203,18 +230,46 @@ let activeDialogue = avaDialogue;
 
 // QUESTION CATEGORY SELECTION
 
+// QUESTION CATEGORY SELECTION
+
 const incidentButton = document.getElementById("incident-questions");
 const evidenceButton = document.getElementById("evidence-questions");
+const suspectButton = document.getElementById("suspect-questions");
 
 const incidentList = document.getElementById("incident-question-list");
 const evidenceList = document.getElementById("evidence-question-list");
+const suspectList = document.getElementById("suspect-question-list");
 
+
+// CHECK IF SUSPECTS DOCUMENT HAS BEEN READ
+
+async function checkSuspectsUnlock() {
+
+    const { data, error } = await supabaseClient
+        .from("shared_unlocks")
+        .select("unlock_id")
+        .eq("unlock_id", "suspects_read")
+        .maybeSingle();
+
+    if (error) {
+        console.error("Could not check suspect unlock:", error);
+        return;
+    }
+
+    if (data) {
+        suspectButton.classList.remove("hidden");
+    }
+}
+
+
+// CATEGORY BUTTONS
 
 incidentButton.addEventListener("click", () => {
 
     incidentList.classList.toggle("hidden");
 
     evidenceList.classList.add("hidden");
+    suspectList.classList.add("hidden");
 
 });
 
@@ -224,8 +279,25 @@ evidenceButton.addEventListener("click", () => {
     evidenceList.classList.toggle("hidden");
 
     incidentList.classList.add("hidden");
+    suspectList.classList.add("hidden");
 
 });
+
+
+suspectButton.addEventListener("click", () => {
+
+    suspectList.classList.toggle("hidden");
+
+    incidentList.classList.add("hidden");
+    evidenceList.classList.add("hidden");
+
+});
+
+
+// INITIALIZE
+
+checkSuspectsUnlock();
+
 
 
 // INCIDENT QUESTION SELECTION

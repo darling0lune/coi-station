@@ -76,10 +76,9 @@ async function loadVossDocuments() {
 
 // OPEN A DOCUMENT
 
-function openVossDocument(doc) {
+async function openVossDocument(doc) {
 
     documentTitle.textContent = doc.title;
-
     documentContent.textContent = doc.content;
 
     documentViewer.classList.remove("hidden");
@@ -89,6 +88,23 @@ function openVossDocument(doc) {
         block: "start"
     });
 
+    // Mark SUSPECTS as read
+    if (doc.document_id === "voss_suspects") {
+
+        const { data, error } = await supabaseClient.functions.invoke(
+            "redeem-access-code",
+            {
+                body: {
+                    action: "mark_document_read",
+                    document_id: "voss_suspects"
+                }
+            }
+        );
+
+        if (error || !data?.success) {
+            console.error("Could not save document read status:", error || data);
+        }
+    }
 }
 
 

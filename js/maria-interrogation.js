@@ -142,15 +142,44 @@ mariaDialogueNext.addEventListener("click", () => {
 
 const mariaIncidentButton = document.getElementById("incident-questions");
 const mariaEvidenceButton = document.getElementById("evidence-questions");
+const mariaSuspectButton = document.getElementById("suspect-questions");
 
 const mariaIncidentList = document.getElementById("incident-question-list");
 const mariaEvidenceList = document.getElementById("evidence-question-list");
+const mariaSuspectList = document.getElementById("suspect-question-list");
 
+
+// CHECK IF SUSPECTS DOCUMENT HAS BEEN READ
+
+async function checkMariaSuspectsUnlock() {
+
+    const { data, error } = await supabaseClient
+        .from("shared_unlocks")
+        .select("unlock_id")
+        .eq("unlock_id", "suspects_read")
+        .maybeSingle();
+
+    if (error) {
+        console.error("Could not check suspect unlock:", error);
+        return;
+    }
+
+    if (data) {
+        mariaSuspectButton.classList.remove("hidden");
+    }
+
+}
+
+checkMariaSuspectsUnlock();
+
+
+// CATEGORY BUTTONS
 
 mariaIncidentButton.addEventListener("click", () => {
 
     mariaIncidentList.classList.toggle("hidden");
     mariaEvidenceList.classList.add("hidden");
+    mariaSuspectList.classList.add("hidden");
 
 });
 
@@ -159,5 +188,54 @@ mariaEvidenceButton.addEventListener("click", () => {
 
     mariaEvidenceList.classList.toggle("hidden");
     mariaIncidentList.classList.add("hidden");
+    mariaSuspectList.classList.add("hidden");
+
+});
+
+
+mariaSuspectButton.addEventListener("click", () => {
+
+    mariaSuspectList.classList.toggle("hidden");
+    mariaIncidentList.classList.add("hidden");
+    mariaEvidenceList.classList.add("hidden");
+
+});
+
+// MARIA'S QUESTION DIALOGUES
+
+const mariaQuestions = {
+
+    "suspect-1": [
+        {
+            speaker: "MARIA",
+            text: "I am not surprised. In my knowledge, I was the last one who saw him."
+        }
+    ]
+
+};
+
+
+// QUESTION SELECTION
+
+document.querySelectorAll("[data-question]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const questionId = button.dataset.question;
+
+        if (!mariaQuestions[questionId]) return;
+
+        mariaDialogue.length = 0;
+        mariaDialogue.push(...mariaQuestions[questionId]);
+
+        currentMariaDialogue = 0;
+        mariaInterviewStarted = true;
+
+        mariaDialogueNext.disabled = false;
+        mariaDialogueNext.textContent = "CONTINUE →";
+
+        showMariaDialogue();
+
+    });
 
 });

@@ -159,10 +159,13 @@
 
               <div class="question-area">
 
+
+
     <p class="eyebrow">
         AVAILABLE INQUIRIES
     </p>
 
+    <!-- INCIDENT QUESTIONS -->
     <button class="question-button" id="incident-questions">
         INCIDENT-RELATED QUESTIONS
     </button>
@@ -183,6 +186,7 @@
 
     </div>
 
+    <!-- EVIDENCE QUESTIONS -->
     <button class="question-button" id="evidence-questions">
         EVIDENCE-RELATED QUESTIONS
     </button>
@@ -195,6 +199,27 @@
 
     </div>
 
+    <!-- SUSPECT QUESTIONS -->
+    <button class="question-button hidden" id="suspect-questions">
+        SUSPECT-RELATED QUESTIONS
+    </button>
+
+    <div id="suspect-question-list" class="question-list hidden">
+
+        <button class="question-button" data-question="suspect-1">
+            Why were you listed as a suspect?
+        </button>
+
+        <button class="question-button" data-question="suspect-2">
+            Where were you during the incident?
+        </button>
+
+    </div>
+
+
+
+
+
 </div>
 
             </section>
@@ -203,6 +228,10 @@
 
     </main>
 
-    <script src="../../js/interrogation.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../js/supabase.js"></script>
+<script src="../../js/interrogation.js"></script>
+
+
 </body>
 </html>
